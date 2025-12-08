@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     tools {
-        maven 'M3'   // This is the Maven installation Jenkins is already using
+        maven 'M3'   // Jenkins Maven installation
     }
 
     environment {
@@ -22,20 +22,15 @@ pipeline {
         stage('Upload Artifact to Nexus') {
             steps {
                 sh """
-                    mvn deploy:deploy-file \
-                      -DgroupId=com.example \
-                      -DartifactId=demo \
-                      -Dversion=0.0.1-SNAPSHOT \
-                      -Dpackaging=jar \
-                      -Dfile=target/demo-0.0.1-SNAPSHOT.jar \
-                      -DrepositoryId=nexus \
-                      -Durl=${NEXUS_URL}/repository/${NEXUS_REPO}/ \
-                      -Dusername=${NEXUS_CREDENTIALS_USR} \
-                      -Dpassword=${NEXUS_CREDENTIALS_PSW}
+                    JAR_FILE=target/demo-0.0.1-SNAPSHOT.jar
+                    echo "Uploading \$JAR_FILE to Nexus..."
+
+                    curl -v -u ${NEXUS_CREDENTIALS_USR}:${NEXUS_CREDENTIALS_PSW} \
+                      --upload-file \$JAR_FILE \
+                      ${NEXUS_URL}/repository/${NEXUS_REPO}/com/example/demo/0.0.1-SNAPSHOT/demo-0.0.1-SNAPSHOT.jar
                 """
             }
         }
     }
 }
-
 
