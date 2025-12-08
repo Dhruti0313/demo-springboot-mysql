@@ -8,14 +8,6 @@ pipeline {
         NEXUS_CREDENTIALS = credentials('nexus-creds')
     }
 
-    stages {
-        stage('Checkout Code') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/dhrutipatel/demo-springboot-mysql.git'
-            }
-        }
-
         stage('Build Maven Project') {
             steps {
                 sh "mvn -B clean package"
