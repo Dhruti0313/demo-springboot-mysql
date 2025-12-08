@@ -6,7 +6,7 @@ pipeline {
     }
 
     environment {
-        NEXUS_REPO = "maven-releases"
+        NEXUS_REPO = "maven-snapshots"
         NEXUS_URL  = "http://nexus-service.default.svc.cluster.local:8081"
         NEXUS_CREDENTIALS = credentials('nexus-creds')
     }
